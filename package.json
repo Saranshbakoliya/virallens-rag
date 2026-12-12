@@ -1,0 +1,20 @@
+{
+  "name": "virallens-rag",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Full-stack TypeScript RAG application (Next.js + Express + PostgreSQL/pgvector)",
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "start:local": "docker compose up -d && npm run dev",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:migrate": "npm --prefix backend run db:migrate",
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "verify:all": "npm --prefix backend run verify:isolation && npm --prefix backend run verify:ingestion && npm --prefix backend run verify:rag && npm --prefix backend run verify:edge-cases"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
